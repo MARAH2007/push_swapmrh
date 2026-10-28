@@ -3,15 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
+/*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 15:43:24 by adalalah          #+#    #+#             */
-/*   Updated: 2026/10/28 15:44:12 by adalalah         ###   ########.fr       */
+/*   Created: 2026/10/28 18:29:56 by mnazzal           #+#    #+#             */
+/*   Updated: 2026/10/28 18:32:42 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include <stdio.h>
-int main ()
+#include "libft.h"
+int main ( int argc , char **argv)
 {
-	printf("marah");
+	int	i;
+	int	[]d;
+	int	c;
+
+	c = 0;
+	i = 1;
+	while (i < argc)
+	{
+		d[c] = ft_atoi(*argv);
+		i++;
+		c++;
+	}
 }
+

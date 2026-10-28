@@ -5,24 +5,28 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 18:29:56 by mnazzal           #+#    #+#             */
-/*   Updated: 2026/10/28 18:32:42 by mnazzal          ###   ########.fr       */
+/*   Created: 2026/10/28 18:40:09 by mnazzal           #+#    #+#             */
+/*   Updated: 2026/10/28 18:46:39 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "libft.h"
-int main ( int argc , char **argv)
+
+int main(int argc , char **argv)
 {
 	int	i;
-	int	[]d;
 	int	c;
+	int	*d;
 
-	c = 0;
 	i = 1;
+	c = 0;
+	d = malloc(argc - 1);
 	while (i < argc)
 	{
 		d[c] = ft_atoi(*argv);
 		i++;
 		c++;
 	}
+	free (d);
 }
 

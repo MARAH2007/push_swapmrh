@@ -12,7 +12,7 @@
 
 #include "libft.h"
 
-int main(int argc , char **argv)
+int	main(int argc, char **argv)
 {
 	int	i;
 	int	c;
@@ -20,13 +20,15 @@ int main(int argc , char **argv)
 
 	i = 1;
 	c = 0;
-	d = malloc(argc - 1);
+	d = malloc((argc - 1) * sizeof(int));
+	if (!d)
+		return (1);
 	while (i < argc)
 	{
-		d[c] = ft_atoi(*argv);
+		d[c] = ft_atoi(argv[i]);
 		i++;
 		c++;
 	}
-	free (d);
+	free(d);
+	return (0);
 }
-

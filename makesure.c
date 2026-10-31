@@ -18,7 +18,7 @@ int	is_a_valid(char *str)
 	return (1);
 }
 
-int	compare_limit(char *str, char *limit)
+static int	compare_limit(char *str, char *limit)
 {
 	int	i;
 
@@ -32,6 +32,23 @@ int	compare_limit(char *str, char *limit)
 		i++;
 	}
 	return (1);
+}
+
+static int	get_number_len(char *str, int i)
+{
+	int	len;
+
+	len = 0;
+	while (str[i + len])
+		len++;
+	return (len);
+}
+
+static char	*get_int_limit(int sign)
+{
+	if (sign == 1)
+		return ("2147483647");
+	return ("2147483648");
 }
 
 int	check_int_range(char *str)
@@ -52,15 +69,12 @@ int	check_int_range(char *str)
 	}
 	while (str[i] == '0')
 		i++;
-	while (str[i + len])
-		len++;
+	len = get_number_len(str, i);
 	if (len > 10)
 		return (0);
 	if (len < 10)
 		return (1);
-	if (sign == 1)
-		limit = "2147483647";
-	else
-		limit = "2147483648";
+	limit = get_int_limit(sign);
 	return (compare_limit(&str[i], limit));
 }
+r

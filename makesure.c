@@ -77,4 +77,3 @@ int	check_int_range(char *str)
 	limit = get_int_limit(sign);
 	return (compare_limit(&str[i], limit));
 }
-r

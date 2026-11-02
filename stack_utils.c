@@ -6,49 +6,47 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:12:03 by adalalah          #+#    #+#             */
-/*   Updated: 2026/10/28 18:18:03 by adalalah         ###   ########.fr       */
+/*   Updated: 2026/11/02 13:44:46 by adalalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "push_swap.h"
 
-t_node  *create_node(int value)
+t_node	*create_node(int value)
 {
-    t_node *new_node;
+	t_node	*new_node;
 
-    new_node = malloc(sizeof(t_node));
-    if (!new_node)
-        return (NULL);
-    new_node->index = -1;
-    new_node->next = NULL;
-    new_node->prev = NULL;
-    new_node->value = value;
-    return (new_node);
+	new_node = malloc(sizeof(t_node));
+	if (!new_node)
+		return (NULL);
+	new_node->index = -1;
+	new_node->next = NULL;
+	new_node->prev = NULL;
+	new_node->value = value;
+	return (new_node);
 }
 
-void    init_stack(t_stack *stack)
+void	init_stack(t_stack *stack)
 {
-    stack->bottom = NULL;
-    stack->top = NULL:
-    stack->size = 0;
+	stack->size = 0;
+	stack->bottom = NULL;
+	stack->top = NULL;
 }
 
-void    free_stack(t_stack *stack)
+void	free_stack(t_stack *stack)
 {
-    t_node  *current;
-    t_node  *next_node;
+	t_node	*current;
+	t_node	*next_node;
 
-    if (!stack || !stack->top)
-        return ;
-    current = stack->top;
-    while (current)
-    {
-        next_node = current->next;
-        free(current);
-        current = next_node;
-    }
-    stack->bottom = NULL;
-    stack->size = 0;
-    stack->top = NULL;
-    
+	if (!stack || !stack->top)
+		return ;
+	current = stack->top;
+	while (current)
+	{
+		next_node = current->next;
+		free(current);
+		current = next_node;
+	}
+	stack->bottom = NULL;
+	stack->size = 0;
+	stack->top = NULL;
 }

@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:12:03 by adalalah          #+#    #+#             */
-/*   Updated: 2026/11/02 13:44:46 by adalalah         ###   ########.fr       */
+/*   Updated: 2026/11/04 18:44:49 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -37,7 +37,6 @@ void	free_stack(t_stack *stack)
 	t_node	*current;
 	t_node	*next_node;
 
-<<<<<<< HEAD
 	if (!stack || !stack->top)
 		return ;
 	current = stack->top;
@@ -50,7 +49,6 @@ void	free_stack(t_stack *stack)
 	stack->bottom = NULL;
 	stack->size = 0;
 	stack->top = NULL;
-=======
     if (!stack || !stack->top)
         return ;
     current = stack->top;
@@ -63,6 +61,4 @@ void	free_stack(t_stack *stack)
     stack->bottom = NULL;
     stack->size = 0;
     stack->top = NULL;
-    
->>>>>>> 01b453c (add some fun)
 }

@@ -37,6 +37,7 @@ void	free_stack(t_stack *stack)
 	t_node	*current;
 	t_node	*next_node;
 
+<<<<<<< HEAD
 	if (!stack || !stack->top)
 		return ;
 	current = stack->top;
@@ -49,4 +50,19 @@ void	free_stack(t_stack *stack)
 	stack->bottom = NULL;
 	stack->size = 0;
 	stack->top = NULL;
+=======
+    if (!stack || !stack->top)
+        return ;
+    current = stack->top;
+    while (current)
+    {
+        next_node = current->next;
+        free(current);
+        current = next_node;
+    }
+    stack->bottom = NULL;
+    stack->size = 0;
+    stack->top = NULL;
+    
+>>>>>>> 01b453c (add some fun)
 }

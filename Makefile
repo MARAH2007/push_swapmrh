@@ -7,7 +7,9 @@ LIBFT_DIR = ./libft.a
 LIBFT = $(LIBFT_DIR)/libft.a
 INCLUDES = -I$(LIBFT_DIR)
 
-SRCS = main.c
+SRCS = main.c\
+	makesure.c
+
 OBJS = $(SRCS:.c=.o)
 
 all: $(NAME)

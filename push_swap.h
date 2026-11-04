@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:20:18 by adalalah          #+#    #+#             */
-/*   Updated: 2026/10/28 18:22:43 by adalalah         ###   ########.fr       */
+/*   Updated: 2026/10/31 15:27:45 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h>
+# include <stdio.h>
 
 typedef struct s_node
 {
@@ -35,5 +36,8 @@ typedef struct s_stack
 t_node	*create_node(int value);
 void	init_stack(t_stack *stack);
 void	free_stack(t_stack *stack);
+int	check_int_range(char *str);
+int	is_a_valid(char *str);
+
 
 #endif

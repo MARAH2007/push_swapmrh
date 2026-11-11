@@ -8,7 +8,10 @@ LIBFT = $(LIBFT_DIR)/libft.a
 INCLUDES = -I$(LIBFT_DIR)
 
 SRCS = main.c\
-	makesure.c
+	makesure.c\
+	makesure2.c\
+	build_stack.c\
+	stack_utils.c\
 
 OBJS = $(SRCS:.c=.o)
 

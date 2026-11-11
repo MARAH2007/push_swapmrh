@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:12:03 by adalalah          #+#    #+#             */
-/*   Updated: 2026/11/04 18:44:49 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/11/11 18:27:58 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -49,16 +49,24 @@ void	free_stack(t_stack *stack)
 	stack->bottom = NULL;
 	stack->size = 0;
 	stack->top = NULL;
-    if (!stack || !stack->top)
-        return ;
-    current = stack->top;
-    while (current)
-    {
-        next_node = current->next;
-        free(current);
-        current = next_node;
-    }
-    stack->bottom = NULL;
-    stack->size = 0;
-    stack->top = NULL;
+}
+
+void	add_back(t_stack *stack, t_node *new_node)
+{
+	if (!stack || !new_node)
+		return ;
+	if (stack->size == 0)
+	{
+		stack->top = new_node;
+		stack->bottom = new_node;
+		stack->size++;
+	}
+	else
+	{
+		new_node->prev = stack->bottom;
+		stack->bottom->next = new_node;
+		stack->bottom = new_node;
+		new_node->next = NULL;
+		stack->size++;
+	}
 }

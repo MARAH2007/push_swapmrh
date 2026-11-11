@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:20:18 by adalalah          #+#    #+#             */
-/*   Updated: 2026/10/31 15:27:45 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/11/11 19:22:13 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,10 @@ typedef struct s_stack
 t_node	*create_node(int value);
 void	init_stack(t_stack *stack);
 void	free_stack(t_stack *stack);
-int	check_int_range(char *str);
-int	is_a_valid(char *str);
-
+int		check_int_range(char *str);
+int		is_a_valid(char *str);
+void	add_back(t_stack *stack, t_node *new_node);
+int		build_stack(t_stack *stack, int *numbers, int size);
+int		check_theduplecates(int num [], int size);
 
 #endif

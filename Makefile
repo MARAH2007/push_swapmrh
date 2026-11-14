@@ -12,6 +12,7 @@ SRCS = main.c\
 	makesure2.c\
 	build_stack.c\
 	stack_utils.c\
+	operations.c\
 
 OBJS = $(SRCS:.c=.o)
 

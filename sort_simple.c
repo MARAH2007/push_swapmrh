@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:50:30 by adalalah          #+#    #+#             */
-/*   Updated: 2026/11/02 17:02:25 by adalalah         ###   ########.fr       */
+/*   Updated: 2026/11/14 13:16:41 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,9 @@ static int	find_min_pos(t_stack *stack_a)
 	int		min_pos;
 	int		i;
 
-	c = stack->top;
+	if (!stack_a || !stack_a->top)
+		return (-1);
+	c = stack_a->top;
 	min_idx = c->index;
 	min_pos = 0;
 	i = 0;

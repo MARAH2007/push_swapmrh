@@ -6,7 +6,7 @@
 /*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/11 17:03:14 by mnazzal           #+#    #+#             */
-/*   Updated: 2026/11/11 19:58:57 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/11/14 15:49:16 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,19 +31,20 @@ int	build_stack(t_stack *stack, int *numbers, int size)
 	}
 	return (1);
 }
+
 int	assign(t_stack *stack)
 {
 	t_node	*current;
 	t_node	*nextnext;
 	int	index;
-	
+
 	if (!stack)
-		return ;
+		return (1);
 	current = stack->top;
 	while (current)
 	{
 		index = 0;
-		 nextnext = stack->top;
+		nextnext = stack->top;
 		while (nextnext)
 		{
 			if (nextnext->value < current->value)
@@ -53,5 +54,6 @@ int	assign(t_stack *stack)
 		current->index = index;
 		current = current->next;
 	}
+	return (0);
 }
 

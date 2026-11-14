@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:20:18 by adalalah          #+#    #+#             */
-/*   Updated: 2026/11/11 19:22:13 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/11/14 15:47:47 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,5 +41,9 @@ int		is_a_valid(char *str);
 void	add_back(t_stack *stack, t_node *new_node);
 int		build_stack(t_stack *stack, int *numbers, int size);
 int		check_theduplecates(int num [], int size);
+int		sa(t_stack *stack_a);
+int		sb(t_stack *stack_b);
+int		ss(t_stack *stack_a, t_stack *stack_b);
+
 
 #endif

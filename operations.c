@@ -6,13 +6,13 @@
 /*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/14 13:53:33 by mnazzal           #+#    #+#             */
-/*   Updated: 2026/11/14 17:02:28 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/11/19 18:20:56 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	sa(t_stack *stack_a)
+void	sa(t_stack *stack_a)
 {
 	t_node	*awal;
 	t_node	*tane;
@@ -21,7 +21,7 @@ int	sa(t_stack *stack_a)
 	int		tmp4index;
 
 	if ((!stack_a || !stack_a->top) || stack_a->size < 2)
-		return (1);
+		return;
 	talt = stack_a->top->value;
 	awal = stack_a->top;
 	tane = awal->next;
@@ -31,10 +31,10 @@ int	sa(t_stack *stack_a)
 	tmp4index = awal->index;
 	awal->index = tane->index;
 	tane->index = tmp4index;
-	return (0);
+	return;
 }
 
-int	sb(t_stack *stack_b)
+void	sb(t_stack *stack_b)
 {
 	t_node	*awal;
 	t_node	*tane;
@@ -43,7 +43,7 @@ int	sb(t_stack *stack_b)
 	int		tmp4index;
 
 	if ((!stack_b || !stack_b->top) || stack_b->size < 2)
-		return (1);
+		return;
 	talt = stack_b->top->value;
 	awal = stack_b->top;
 	tane = awal->next;
@@ -53,23 +53,23 @@ int	sb(t_stack *stack_b)
 	tmp4index = awal->index;
 	awal->index = tane->index;
 	tane->index = tmp4index;
-	return (0);
+	return;
 }
 
-int	ss(t_stack *stack_a, t_stack *stack_b)
+void	ss(t_stack *stack_a, t_stack *stack_b)
 {
 	sa(stack_a);
 	sb(stack_b);
-	return (0);
+	return;
 }
 
-int	pa(t_stack *stack_a, t_stack *stack_b)
+void	pa(t_stack *stack_a, t_stack *stack_b)
 {
 	t_node	*temp1;
 	t_node	*temp2;
 
 	if (!stack_a || !stack_b || !stack_b->top)
-		return (1);
+		return;
 	temp1 = stack_b -> top;
 	temp2 = stack_a->top;
 	stack_b->top = temp1->next;
@@ -86,16 +86,16 @@ int	pa(t_stack *stack_a, t_stack *stack_b)
 	stack_a->top = temp1;
 	stack_a->size++;
 	stack_b->size--;
-	return (0);
+	return;
 }
 
-int	pb(t_stack *stack_a, t_stack *stack_b)
+void	pb(t_stack *stack_a, t_stack *stack_b)
 {
 	t_node	*temp1;
 	t_node	*temp2;
 
 	if (!stack_b || !stack_a || !stack_a->top)
-		return (1);
+		return;
 	temp1 = stack_a -> top;
 	temp2 = stack_b->top;
 	stack_a->top = temp1->next;
@@ -112,5 +112,5 @@ int	pb(t_stack *stack_a, t_stack *stack_b)
 	stack_b->top = temp1;
 	stack_b->size++;
 	stack_a->size--;
-	return (0);
+	return;
 }

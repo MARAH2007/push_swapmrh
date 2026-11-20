@@ -15,8 +15,8 @@
 static int	find_min_pos(t_stack *stack_a)
 {
 	t_node	*c;
-	int		min_idx;
-	int		min_pos;
+	int		min_idx;// هاذ بخزن بالاعتماد على القيمه وبكون من 0 -الحجم - 1
+	int		min_pos;//بخزن بالاعتاد على موقع العنصر البالستاك وببلش بال0 من فوق
 	int		i;
 
 	if (!stack_a || !stack_a->top)
@@ -38,7 +38,7 @@ static int	find_min_pos(t_stack *stack_a)
 	return (min_pos);
 }
 
-void	sort_simple(t_stack *a, t_stack *b)
+void	sort_simple(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	min_pos;
 
@@ -48,15 +48,15 @@ void	sort_simple(t_stack *a, t_stack *b)
 		if (min_pos <= a->size / 2)
 		{
 			while (min_pos-- > 0)
-				ra(a);
+				ra(a, bench, 1);
 		}
 		else
 		{
 			while (min_pos++ < a->size)
-				rra(a);
+				rra(a, bench, 1);
 		}
-		pb(a, b);
+		pb(a, b, bench);
 	}
 	while (b->size > 0)
-		pa(a, b);
+		pa(a, b, bench);
 }

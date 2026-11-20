@@ -12,66 +12,79 @@
 
 #include "push_swap.h"
 
-void	ra(t_stack	*stack_a)
+void	pb(t_stack *a, t_stack *b, t_bench *bench)
 {
-	t_node	*tosave;
+	t_node	*node;
 
-	if (!stack_a)
+	if (!a || a->size == 0)
 		return ;
-	tosave = stack_a->top;
-	stack_a->top = stack_a->top->next;
-	stack_a->top->prev = NULL;
-	stack_a->bottom->next = tosave;
-	tosave->prev = stack_a->bottom;
-	stack->bottom = tosave;
-	tosave->next = NULL;
-
+	node = a->top;
+	a->top = node->next;
+	if (a->top)
+		a->top->prev = NULL;
+	else
+		a->bottom = NULL;
+	a->size--;
+	node->prev = NULL;
+	node->next = b->top;
+	if (b->top)
+		b->top->prev = node;
+	else
+		b->bottom = node;
+	b->top = node;
+	b->size++;
+	write(1, "pb\n", 3);
+	if (bench)
+		bench->pb++;
 }
 
-void	rb(t_stack	*stack_b)
+void	ra(t_stack *a, t_bench *bench, int print)
 {
-	t_node	*tosave;
+	t_node	*first;
 
-	if (!stack_b)
+	if (!a || a->size < 2)
 		return ;
-	tosave = stack_b->top;
-	stack_b->top = stack_b->top->next;
-	stack_b->top->prev = NULL;
-	stack_b->bottom->next = tosave;
-	tosave->prev = stack_b->bottom;
-	stack_b->bottom = tosave;
-	tosave->next = NULL;
-
+	first = a->top;
+	a->top = first->next;
+	a->top->prev = NULL;
+	first->next = NULL;
+	first->prev = a->bottom;
+	a->bottom->next = first;
+	a->bottom = first;
+	if (print)
+	{
+		write(1, "ra\n", 3);
+		if (bench)
+			bench->ra++;
+	}
 }
 
-void	rr(t_stack *stack_a ,t_stack *stack_b)
+void	rb(t_stack *b, t_bench *bench, int print)
 {
-	ra(stack_a);
-	rb(stack_b);
+	t_node	*first;
+
+	if (!b || b->size < 2)
+		return ;
+	first = b->top;
+	b->top = first->next;
+	b->top->prev = NULL;
+	first->next = NULL;
+	first->prev = b->bottom;
+	b->bottom->next = first;
+	b->bottom = first;
+	if (print)
+	{
+		write(1, "rb\n", 3);
+		if (bench)
+			bench->rb++;
+	}
 }
 
-void	rra(t_stack *stack_a)
+void	rr(t_stack *a, t_stack *b, t_bench *bench)
 {
-	t_node	*tosave;
-	if (!stack_a)
-		return ;
-	tosave = stack_a->bottom;
-	stack_a->bottom = stack_a->bottom->prev;
-	stack_a->bottom->next = NULL;
-	stack_a->top->prev = tosave;
-	tosave->next = stack_a->top;
-	stack_a->top = tosave;
-}
-
-void	rrb(t_stack *stack_b)
-{
-	t_node 	*tosave;
-	if (!stack_b)
-		return ;
-	tosave = stack_b->bottom;
-	stack_b->bottom = stack_b->bottom->prev;
-	stack_b->bottom->next = NULL;
-	stack_b->top->prev = tosave;
-	tosave->next = stack_b->top;
-	stack_b->top = tosave;
+	ra(a, bench, 0);
+	rb(b, bench, 0);
+	write(1, "rr\n", 3);
+	if (bench)
+		bench->rr++;
 }

@@ -12,105 +12,89 @@
 
 #include "push_swap.h"
 
-void	sa(t_stack *stack_a)
+void	sa(t_stack *a, t_bench *bench, int print)
 {
-	t_node	*awal;
-	t_node	*tane;
-	int		talt;
-	int		rab3;
-	int		tmp4index;
+	t_node	*first;
+	t_node	*second;
 
-	if ((!stack_a || !stack_a->top) || stack_a->size < 2)
-		return;
-	talt = stack_a->top->value;
-	awal = stack_a->top;
-	tane = awal->next;
-	rab3 = awal->next->value;
-	awal->value = rab3;
-	tane->value = talt;
-	tmp4index = awal->index;
-	awal->index = tane->index;
-	tane->index = tmp4index;
-	return;
+	if (!a || a->size < 2)
+		return ;
+	first = a->top;
+	second = first->next;
+	first->next = second->next;
+	if (second->next)
+		second->next->prev = first;
+	else
+		a->bottom = first;
+	second->prev = NULL;
+	second->next = first;
+	first->prev = second;
+	a->top = second;
+	if (print)
+	{
+		write(1, "sa\n", 3);
+		if (bench)
+			bench->sa++;
+	}
 }
 
-void	sb(t_stack *stack_b)
+void	sb(t_stack *b, t_bench *bench, int print)
 {
-	t_node	*awal;
-	t_node	*tane;
-	int		talt;
-	int		rab3;
-	int		tmp4index;
+	t_node	*first;
+	t_node	*second;
 
-	if ((!stack_b || !stack_b->top) || stack_b->size < 2)
-		return;
-	talt = stack_b->top->value;
-	awal = stack_b->top;
-	tane = awal->next;
-	rab3 = awal->next->value;
-	awal->value = rab3;
-	tane->value = talt;
-	tmp4index = awal->index;
-	awal->index = tane->index;
-	tane->index = tmp4index;
-	return;
+	if (!b || b->size < 2)
+		return ;
+	first = b->top;
+	second = first->next;
+	first->next = second->next;
+	if (second->next)
+		second->next->prev = first;
+	else
+		b->bottom = first;
+	second->prev = NULL;
+	second->next = first;
+	first->prev = second;
+	b->top = second;
+	if (print)
+	{
+		write(1, "sb\n", 3);
+		if (bench)
+			bench->sb++;
+	}
 }
 
-void	ss(t_stack *stack_a, t_stack *stack_b)
+void	ss(t_stack *a, t_stack *b, t_bench *bench)
 {
-	sa(stack_a);
-	sb(stack_b);
-	return;
+	sa(a, bench, 0);
+	sb(b, bench, 0);
+	write(1, "ss\n", 3);
+	if (bench)
+		bench->ss++;
 }
 
-void	pa(t_stack *stack_a, t_stack *stack_b)
+void	pa(t_stack *a, t_stack *b, t_bench *bench)
 {
-	t_node	*temp1;
-	t_node	*temp2;
+	t_node	*node;
 
-	if (!stack_a || !stack_b || !stack_b->top)
-		return;
-	temp1 = stack_b -> top;
-	temp2 = stack_a->top;
-	stack_b->top = temp1->next;
-	if (stack_b->top)
-		stack_b->top->prev = NULL;
+	if (!b || b->size == 0)
+		return ;
+	node = b->top;
+	b->top = node->next;
+	if (b->top)
+		b->top->prev = NULL;
 	else
-		stack_b->bottom = NULL;
-	temp1->next = temp2;
-	temp1->prev = NULL;
-	if (temp2)
-		temp2->prev = temp1;
+		b->bottom = NULL;
+	b->size--;
+	node->prev = NULL;
+	node->next = a->top;
+	if (a->top)
+		a->top->prev = node;
 	else
-		stack_a->bottom = temp1;
-	stack_a->top = temp1;
-	stack_a->size++;
-	stack_b->size--;
-	return;
-}
-
-void	pb(t_stack *stack_a, t_stack *stack_b)
-{
-	t_node	*temp1;
-	t_node	*temp2;
-
-	if (!stack_b || !stack_a || !stack_a->top)
-		return;
-	temp1 = stack_a -> top;
-	temp2 = stack_b->top;
-	stack_a->top = temp1->next;
-	if (stack_a->top)
-		stack_a->top->prev = NULL;
-	else
-		stack_a->bottom = NULL;
-	temp1->next = temp2;
-	temp1->prev = NULL;
-	if (temp2)
-		temp2->prev = temp1;
-	else
-		stack_b->bottom = temp1;
-	stack_b->top = temp1;
-	stack_b->size++;
-	stack_a->size--;
-	return;
+		a->bottom = node;
+	a->top = node;
+	a->size++;
+	write(1, "pa\n", 3);
+	if (bench)
+		bench->pa++;
 }

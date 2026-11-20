@@ -16,7 +16,12 @@
 # include <stdlib.h>
 # include <unistd.h>
 # include <limits.h>
-# include <stdio.h>
+# include "libft.h"
+
+# define STRAT_ADAPTIVE 0
+# define STRAT_SIMPLE 1
+# define STRAT_MEDIUM 2
+# define STRAT_COMPLEX 3
 
 typedef struct s_node
 {
@@ -33,17 +38,52 @@ typedef struct s_stack
 	int		size;
 }	t_stack;
 
+typedef struct s_bench
+{
+	int		enabled;
+	int		strategy;
+	double	disorder;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+}	t_bench;
+
 t_node	*create_node(int value);
 void	init_stack(t_stack *stack);
 void	free_stack(t_stack *stack);
-int		check_int_range(char *str);
-int		is_a_valid(char *str);
 void	add_back(t_stack *stack, t_node *new_node);
 int		build_stack(t_stack *stack, int *numbers, int size);
-int		check_theduplecates(int num [], int size);
-int		sa(t_stack *stack_a);
-int		sb(t_stack *stack_b);
-int		ss(t_stack *stack_a, t_stack *stack_b);
+int		assign(t_stack *stack);
 
+int		is_a_valid(char *str);
+int		check_int_range(char *str);
+int		check_theduplecates(int num[], int size);
+
+double	compute_disorder(t_stack *stack_a);
+void	sort_simple(t_stack *a, t_stack *b, t_bench *bench);
+void	sort_medium(t_stack *a, t_stack *b, t_bench *bench);
+void	sort_complex(t_stack *a, t_stack *b, t_bench *bench);
+void	sort_adaptive(t_stack *a, t_stack *b, t_bench *bench);
+void	print_bench(t_bench *bench);
+
+void	sa(t_stack *stack_a, t_bench *bench, int print);
+void	sb(t_stack *stack_b, t_bench *bench, int print);
+void	ss(t_stack *stack_a, t_stack *stack_b, t_bench *bench);
+void	pa(t_stack *stack_a, t_stack *stack_b, t_bench *bench);
+void	pb(t_stack *stack_a, t_stack *stack_b, t_bench *bench);
+void	ra(t_stack *stack_a, t_bench *bench, int print);
+void	rb(t_stack *stack_b, t_bench *bench, int print);
+void	rr(t_stack *stack_a, t_stack *stack_b, t_bench *bench);
+void	rra(t_stack *stack_a, t_bench *bench, int print);
+void	rrb(t_stack *stack_b, t_bench *bench, int print);
+void	rrr(t_stack *stack_a, t_stack *stack_b, t_bench *bench);
 
 #endif

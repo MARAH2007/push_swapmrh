@@ -20,13 +20,58 @@ static int	ft_sqrt(int n)
 		return (0);
 	i = 1;
 	while (i * i <= n)
-	{
 		i++;
-	}
 	return (i - 1);
 }
 
-void	sort_medium(t_stack *a, t_stack *b)
+static int	find_max_pos(t_stack *b)
+{
+	t_node	*c;
+	int		max_idx;
+	int		max_pos;
+	int		i;
+
+	if (!b || !b->top)
+		return (-1);
+	c = b->top;
+	max_idx = c->index;
+	max_pos = 0;
+	i = 0;
+	while (c)
+	{
+		if (c->index > max_idx)
+		{
+			max_idx = c->index;
+			max_pos = i;
+		}
+		i++;
+		c = c->next;
+	}
+	return (max_pos);
+}
+
+static void	push_back_to_a(t_stack *a, t_stack *b, t_bench *bench)
+{
+	int	max_pos;
+
+	while (b->size > 0)
+	{
+		max_pos = find_max_pos(b);
+		if (max_pos <= b->size / 2)
+		{
+			while (max_pos-- > 0)
+				rb(b, bench, 1);
+		}
+		else
+		{
+			while (max_pos++ < b->size)
+				rrb(b, bench, 1);
+		}
+		pa(a, b, bench);
+	}
+}
+
+void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	range;
 	int	i;
@@ -37,18 +82,17 @@ void	sort_medium(t_stack *a, t_stack *b)
 	{
 		if (a->top->index <= i)
 		{
-			pb(a, b);
-			rb(b);
+			pb(a, b, bench);
+			rb(b, bench, 1);
 			i++;
 		}
 		else if (a->top->index <= i + range)
 		{
-			pb (a, b);
+			pb(a, b, bench);
 			i++;
 		}
 		else
-			ra(a);
+			ra(a, bench, 1);
 	}
-	while (b->size > 0)
-		pa(a, b);
+	push_back_to_a(a, b, bench);
 }

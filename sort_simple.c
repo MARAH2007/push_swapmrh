@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 14:50:30 by adalalah          #+#    #+#             */
-/*   Updated: 2026/11/14 13:16:41 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/11/26 19:28:07 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 static int	find_min_pos(t_stack *stack_a)
 {
 	t_node	*c;
-	int		min_idx;// هاذ بخزن بالاعتماد على القيمه وبكون من 0 -الحجم - 1
-	int		min_pos;//بخزن بالاعتاد على موقع العنصر البالستاك وببلش بال0 من فوق
+	int		min_idx;
+	int		min_pos;
 	int		i;
 
 	if (!stack_a || !stack_a->top)

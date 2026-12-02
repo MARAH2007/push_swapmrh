@@ -6,83 +6,69 @@
 /*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:40:09 by mnazzal           #+#    #+#             */
-/*   Updated: 2026/12/02 19:34:55 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/12/02 20:47:16 by adalalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 #include "push_swap.h"
 
-static int	check_in_argv(char *str)
+static int	print_error(int *d)
 {
-	if (!is_a_valid(str))
-	{
-		printf("Error");
-		return (0);
-	}
-	if (!check_int_range(str))
-	{
-		printf("Error");
-		return (0);
-	}
+	if (d)
+		free(d);
+	write(2, "Error\n", 6);
 	return (1);
 }
 
-static	int	in_array(char **argv, int *d, int argc)
+static void	execute_sort(t_stack *a, t_stack *b, int strat, int bench_on)
 {
-	int	c;
-	int	i;
+	t_bench	bench;
 
-	i = 1;
-	c = 0;
-	while (i < argc)
-	{
-		if (!check_in_argv(argv[i]))
-			return (0);
-		d[c] = ft_atoi(argv[i]);
-		i++;
-		c++;
-	}
-	return (1);
+	assign(a);
+	init_bench(&bench, strat, bench_on, a);
+	run_sort(a, b, &bench, strat);
+	print_bench(&bench);
+	free_stack(a);
+	free_stack(b);
 }
 
-static	int	seccheck(int a [], int size)
+static int	init_and_run(int *d, int total, int strat, int bench_on)
 {
-	if (check_theduplecates(a, size))
-	{
-		write(2, "Error\n", 6);
-		return (0);
-	}
-	return (1);
+	t_stack	a;
+	t_stack	b;
+
+	init_stack(&a);
+	init_stack(&b);
+	if (!build_stack(&a, d, total))
+		return (free(d), 1);
+	free(d);
+	execute_sort(&a, &b, strat, bench_on);
+	return (0);
 }
 
 int	main(int argc, char **argv)
 {
-	int		*d;
-	t_stack		a;
-	t_stack		b;
-	int		strategy;
-	t_bench		bench;
+	int	*d;
+	int	strat;
+	int	bench_on;
+	int	start;
+	int	total;
 
-	strategy = SORT_ADAPTIVE;
 	if (argc == 1)
 		return (0);
-	d = malloc((argc - 1) * sizeof(int));
+	start = parse_flags(argc, argv, &strat, &bench_on);
+	if (start < 0)
+		return (print_error(NULL));
+	total = count_numbers(argc, argv, start);
+	if (total < 0)
+		return (print_error(NULL));
+	if (total == 0)
+		return (0);
+	d = malloc(total * sizeof(int));
 	if (!d)
 		return (1);
-	if (!in_array(argv, d, argc))
-		return (free(d),1);
-	if (!seccheck(d, argc - 1))
-		return (free(d),1);
-	init_stack (&a);
-	init_stack (&b);
-	if (!build_stack(&a, d, argc - 1))
-		return (free(d), 1);
-	init_bench(&bench, strategy, &a);
-	run_sort(&a, &b, &bench, strategy);
-	print_bench(&bench);
-	free_stack(&a);
-	free_stack(&b);
-	free(d);
-	return (0);
+	if (!parse_numbers(argc, argv, start, d) || check_theduplecates(d, total))
+		return (print_error(d));
+	return (init_and_run(d, total, strat, bench_on));
 }

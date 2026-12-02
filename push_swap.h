@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/28 18:20:18 by adalalah          #+#    #+#             */
-/*   Updated: 2026/11/14 15:47:47 by mnazzal          ###   ########.fr       */
+/*   Created: 2026/12/02 20:39:18 by adalalah          #+#    #+#             */
+/*   Updated: 2026/12/02 20:39:41 by adalalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,14 @@ int		assign(t_stack *stack);
 int		is_a_valid(char *str);
 int		check_int_range(char *str);
 int		check_theduplecates(int num[], int size);
+void	free_split(char **split);
+int		count_numbers(int argc, char **argv, int start);
+int		parse_numbers(int argc, char **argv, int start, int *d);
+
+int		parse_flags(int argc, char **argv, int *strat, int *bench_on);
+int		is_sorted(t_stack *a);
+void	init_bench(t_bench *bench, int strategy, int enabled, t_stack *a);
+void	run_sort(t_stack *a, t_stack *b, t_bench *bench, int strategy);
 
 double	compute_disorder(t_stack *stack_a);
 void	sort_simple(t_stack *a, t_stack *b, t_bench *bench);

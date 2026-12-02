@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   radix_sort.c                                       :+:      :+:    :+:   */
+/*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/02 18:48:13 by adalalah          #+#    #+#             */
-/*   Updated: 2026/12/02 18:49:09 by adalalah         ###   ########.fr       */
+/*   Created: 2026/12/02 20:32:58 by adalalah          #+#    #+#             */
+/*   Updated: 2026/12/02 20:33:04 by adalalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ static int	get_max_bits(t_stack *a)
 	return (max_bits);
 }
 
-void	radix_sort(t_stack *a, t_stack *b)
+void	sort_complex(t_stack *a, t_stack *b, t_bench *bench)
 {
 	int	max_bits;
 	int	bit;
@@ -37,16 +37,15 @@ void	radix_sort(t_stack *a, t_stack *b)
 	{
 		size = a->size;
 		j = 0;
-		while (j < size)
+		while (j++ < size)
 		{
 			if (((a->top->index >> bit) & 1) == 0)
-				pb(a, b);
+				pb(a, b, bench);
 			else
-				ra(a);
-			j++;
+				ra(a, bench, 1);
 		}
 		while (b->size > 0)
-			pa(a, b);
+			pa(a, b, bench);
 		bit++;
 	}
 }

@@ -6,55 +6,29 @@
 /*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 15:10:13 by mnazzal           #+#    #+#             */
-/*   Updated: 2026/12/02 15:52:34 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:26:34 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	check_in_argv(char *str ,int count)
+void	init_bench(t_bench *bench, int strategy, t_stack *a)
 {
-	if (!is_a_valid(str))
-	{
-		printf("Error");
-		return (0);
-	}
-	if (!check_int_range(str))
-	{
-		printf("Error");
-		return (0);
-	}
-	count ++;
-	return (count);
+	ft_bzero(bench, sizeof(t_bench));
+	bench->enabled = 1;
+	bench->strategy = strategy;
+	bench->disorder = compute_disorder(a);
 }
 
-int	in_array(char **argv, int *d, int argc, int count)
+void	run_sort(t_stack *a, t_stack *b,
+		t_bench *bench, int strategy)
 {
-	int	c;
-	int	i;
-
-	i = 1;
-	c = 0;
-	while (i < argc)
-	{
-		if (!check_in_argv(argv[i]))
-			return (0);
-		d[c] = ft_atoi(argv[i]);
-		i++;
-		c++;
-	}
-	count ++;
-	return (count);
-}
-
-static	int	seccheck(int a [], int size, int count)
-{
-	if (check_theduplecates(a, size))
-	{
-		write(2, "Error\n", 6);
-		return (0);
-	}
-	count++;
-	return (count);
-}
-
+	if (strategy == STRAT_ADAPTIVE)
+		sort_adaptive(a, b, bench);
+	else if (strategy == STRAT_SIMPLE)
+		sort_simple(a, b, bench);
+	else if (strategy == STRAT_MEDIUM)
+		sort_medium(a, b, bench);
+	else if (strategy == STRAT_COMPLEX)
+		sort_complex(a, b, bench);
+}	

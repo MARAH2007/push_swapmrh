@@ -6,7 +6,7 @@
 /*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 18:40:09 by mnazzal           #+#    #+#             */
-/*   Updated: 2026/11/14 16:09:27 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/12/02 19:34:55 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,28 +60,29 @@ int	main(int argc, char **argv)
 {
 	int		*d;
 	t_stack		a;
+	t_stack		b;
+	int		strategy;
+	t_bench		bench;
 
+	strategy = SORT_ADAPTIVE;
 	if (argc == 1)
 		return (0);
 	d = malloc((argc - 1) * sizeof(int));
 	if (!d)
 		return (1);
 	if (!in_array(argv, d, argc))
-	{
-		free(d);
-		return (0);
-	}
+		return (free(d),1);
 	if (!seccheck(d, argc - 1))
-	{
-		free(d);
-		return (1);
-	}
+		return (free(d),1);
 	init_stack (&a);
+	init_stack (&b);
 	if (!build_stack(&a, d, argc - 1))
-	{
-		free(d);
-		return (1);
-	}
+		return (free(d), 1);
+	init_bench(&bench, strategy, &a);
+	run_sort(&a, &b, &bench, strategy);
+	print_bench(&bench);
+	free_stack(&a);
+	free_stack(&b);
 	free(d);
 	return (0);
 }

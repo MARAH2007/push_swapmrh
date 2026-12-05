@@ -94,4 +94,14 @@ void	rra(t_stack *stack_a, t_bench *bench, int print);
 void	rrb(t_stack *stack_b, t_bench *bench, int print);
 void	rrr(t_stack *stack_a, t_stack *stack_b, t_bench *bench);
 
+int	is_sorted(t_stack *a);
+void	sort_three(t_stack *a, t_bench *bench);
+void	rotate_a(t_stack *a, int pos, t_bench *bench);
+void	sort_small(t_stack *a, t_stack *b, t_bench *bench);
+int	get_range(int n);
+int	find_chunk_pos(t_stack *a, int max, int limit);
+int	find_max_pos(t_stack *b);
+void	rotate_b(t_stack *b, int pos, t_bench *bench);
+void	rb_or_rr(t_stack *a, t_stack *b, t_bench *bench, int next);
+
 #endif

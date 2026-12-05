@@ -9,8 +9,6 @@
 /*   Updated: 2026/12/02 20:47:16 by adalalah         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "libft.h"
 #include "push_swap.h"
 
 static int	print_error(int *d)
@@ -55,7 +53,7 @@ int	main(int argc, char **argv)
 	int	start;
 	int	total;
 
-	if (argc == 1)
+	if (argc == 1 || (argc == 2 && argv[1][0] == '\0'))
 		return (0);
 	start = parse_flags(argc, argv, &strat, &bench_on);
 	if (start < 0)

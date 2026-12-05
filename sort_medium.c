@@ -12,87 +12,56 @@
 
 #include "push_swap.h"
 
-static int	ft_sqrt(int n)
+static void	push_to_b(t_stack *a, t_stack *b, t_bench *bench)
 {
-	int	i;
+	int	range;
+	int	limit;
+	int	pushed;
+	int	pos;
 
-	if (n <= 0)
-		return (0);
-	i = 1;
-	while (i * i <= n)
-		i++;
-	return (i - 1);
-}
-
-static int	find_max_pos(t_stack *b)
-{
-	t_node	*c;
-	int		max_idx;
-	int		max_pos;
-	int		i;
-
-	if (!b || !b->top)
-		return (-1);
-	c = b->top;
-	max_idx = c->index;
-	max_pos = 0;
-	i = 0;
-	while (c)
+	range = get_range(a->size);
+	limit = a->size - 3;
+	pushed = 0;
+	while (a->size > 3)
 	{
-		if (c->index > max_idx)
-		{
-			max_idx = c->index;
-			max_pos = i;
-		}
-		i++;
-		c = c->next;
+		pos = find_chunk_pos(a, pushed + range, limit);
+		rotate_a(a, pos, bench);
+		pb(a, b, bench);
+		if (b->top->index < pushed)
+			rb_or_rr(a, b, bench,
+		find_chunk_pos(a, pushed + range + 1, limit));
+		pushed++;
 	}
-	return (max_pos);
 }
 
 static void	push_back_to_a(t_stack *a, t_stack *b, t_bench *bench)
 {
-	int	max_pos;
+	int	pos;
 
 	while (b->size > 0)
 	{
-		max_pos = find_max_pos(b);
-		if (max_pos <= b->size / 2)
-		{
-			while (max_pos-- > 0)
-				rb(b, bench, 1);
-		}
-		else
-		{
-			while (max_pos++ < b->size)
-				rrb(b, bench, 1);
-		}
+		pos = find_max_pos(b);
+		if (pos > b->size / 2)
+			pos = pos - b->size;
+		rotate_b(b, pos, bench);
 		pa(a, b, bench);
 	}
 }
 
 void	sort_medium(t_stack *a, t_stack *b, t_bench *bench)
 {
-	int	range;
-	int	i;
-
-	range = ft_sqrt(a->size);
-	i = 0;
-	while (a->size > 0)
+	if (a->size < 2 || is_sorted(a))
+		return ;
+	if (a->size == 2)
+		sa(a, bench, 1);
+	else if (a->size == 3)
+		sort_three(a, bench);
+	else if (a->size <= 5)
+		sort_small(a, b, bench);
+	else
 	{
-		if (a->top->index <= i)
-		{
-			pb(a, b, bench);
-			rb(b, bench, 1);
-			i++;
-		}
-		else if (a->top->index <= i + range)
-		{
-			pb(a, b, bench);
-			i++;
-		}
-		else
-			ra(a, bench, 1);
+		push_to_b(a, b, bench);
+		sort_three(a, bench);
+		push_back_to_a(a, b, bench);
 	}
-	push_back_to_a(a, b, bench);
 }

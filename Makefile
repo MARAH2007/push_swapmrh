@@ -1,6 +1,6 @@
 NAME = push_swap
 
-CC = cc
+CC = gcc
 CFLAGS = -Wall -Wextra -Werror
 
 LIBFT_DIR = ./libft
@@ -21,7 +21,9 @@ SRCS = main.c \
 	sort_simple.c \
 	sort_medium.c \
 	sort_complex.c \
-	sort_adaptive.c
+	sort_adaptive.c\
+	sort_medium_utils.c\
+	sort_small.c\
 
 OBJS = $(SRCS:.c=.o)
 

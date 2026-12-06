@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:39:18 by adalalah          #+#    #+#             */
-/*   Updated: 2026/12/02 20:39:41 by adalalah         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:14:19 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ int		check_theduplecates(int num[], int size);
 void	free_split(char **split);
 int		count_numbers(int argc, char **argv, int start);
 int		parse_numbers(int argc, char **argv, int start, int *d);
-
+int		handle_small(t_stack *a, t_stack *b, t_bench *bench);
 int		parse_flags(int argc, char **argv, int *strat, int *bench_on);
 int		is_sorted(t_stack *a);
 void	init_bench(t_bench *bench, int strategy, int enabled, t_stack *a);
@@ -94,13 +94,13 @@ void	rra(t_stack *stack_a, t_bench *bench, int print);
 void	rrb(t_stack *stack_b, t_bench *bench, int print);
 void	rrr(t_stack *stack_a, t_stack *stack_b, t_bench *bench);
 
-int	is_sorted(t_stack *a);
+int		is_sorted(t_stack *a);
 void	sort_three(t_stack *a, t_bench *bench);
 void	rotate_a(t_stack *a, int pos, t_bench *bench);
 void	sort_small(t_stack *a, t_stack *b, t_bench *bench);
-int	get_range(int n);
-int	find_chunk_pos(t_stack *a, int max, int limit);
-int	find_max_pos(t_stack *b);
+int		get_range(int n);
+int		find_chunk_pos(t_stack *a, int max, int limit);
+int		find_max_pos(t_stack *b);
 void	rotate_b(t_stack *b, int pos, t_bench *bench);
 void	rb_or_rr(t_stack *a, t_stack *b, t_bench *bench, int next);
 

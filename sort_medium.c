@@ -6,7 +6,7 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/02 18:50:31 by adalalah          #+#    #+#             */
-/*   Updated: 2026/11/26 19:20:05 by mnazzal          ###   ########.fr       */
+/*   Updated: 2026/12/06 14:16:19 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static void	push_to_b(t_stack *a, t_stack *b, t_bench *bench)
 		pb(a, b, bench);
 		if (b->top->index < pushed)
 			rb_or_rr(a, b, bench,
-		find_chunk_pos(a, pushed + range + 1, limit));
+				find_chunk_pos(a, pushed + range + 1, limit));
 		pushed++;
 	}
 }

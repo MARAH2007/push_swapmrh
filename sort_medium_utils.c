@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_medium_utils.c                                :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 14:07:55 by mnazzal           #+#    #+#             */
+/*   Updated: 2026/12/06 14:16:46 by mnazzal          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
 
 int	get_range(int n)
@@ -74,6 +86,7 @@ void	rotate_b(t_stack *b, int pos, t_bench *bench)
 		pos++;
 	}
 }
+
 void	rb_or_rr(t_stack *a, t_stack *b, t_bench *bench, int next)
 {
 	if (next > 0)

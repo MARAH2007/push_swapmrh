@@ -6,23 +6,11 @@
 /*   By: adalalah <adalalah@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/02 20:35:27 by adalalah          #+#    #+#             */
-/*   Updated: 2026/12/02 20:35:36 by adalalah         ###   ########.fr       */
+/*   Updated: 2026/12/06 14:12:30 by mnazzal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
-static int	handle_small(t_stack *a, t_stack *b, t_bench *bench)
-{
-	if (a->size == 2)
-		sa(a, bench, 1);
-	else if (a->size == 3)
-		sort_three(a, bench);
-	else if (a->size <= 5)
-		sort_small(a, b, bench);
-	else
-		return (0);
-	return (1);
-}
 
 static int	match_flag(char *arg, int *strat, int *bench_on, int *set)
 {

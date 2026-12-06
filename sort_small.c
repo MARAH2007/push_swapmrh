@@ -1,4 +1,29 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   sort_small.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mnazzal <mnazzal@learner.42.tech>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/06 14:08:14 by mnazzal           #+#    #+#             */
+/*   Updated: 2026/12/06 14:12:11 by mnazzal          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "push_swap.h"
+
+int	handle_small(t_stack *a, t_stack *b, t_bench *bench)
+{
+	if (a->size == 2)
+		sa(a, bench, 1);
+	else if (a->size == 3)
+		sort_three(a, bench);
+	else if (a->size <= 5)
+		sort_small(a, b, bench);
+	else
+		return (0);
+	return (1);
+}
 
 void	sort_three(t_stack *a, t_bench *bench)
 {
